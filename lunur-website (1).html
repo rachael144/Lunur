@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunur - See Everything. Predict What Matters.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #000;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .header-light {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(167, 184, 255, 0.15) 0%, rgba(102, 126, 234, 0.1) 30%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: all 0.1s ease-out;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e6f3ff;
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: '🌙';
+            font-size: 1.5rem;
+            opacity: 0.9;
+            animation: lunarGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes lunarGlow {
+            0%, 100% { 
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a7b8ff;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at 30% 40%, #1a1a2e 0%, #16213e 25%, #0f0f23 50%, #000 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, rgba(59, 130, 246, 0.2) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: lunarOrbit 20s linear infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 60%;
+            left: 5%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(147, 197, 253, 0.2) 0%, rgba(59, 130, 246, 0.1) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: lunarOrbit 30s linear infinite reverse;
+        }
+
+        @keyframes lunarOrbit {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #e6f3ff, #a7b8ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero h1::after {
+            content: '🌙';
+            position: absolute;
+            top: -10px;
+            right: -60px;
+            font-size: 2rem;
+            opacity: 0.8;
+            animation: lunarFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes lunarFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #a7b8ff;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .tagline::before {
+            content: '👁️';
+            margin-right: 8px;
+            opacity: 0.9;
+        }
+
+        .tagline::after {
+            content: '🎯';
+            margin-left: 8px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: #b0b0b0;
+            line-height: 1.7;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: #a7b8ff;
+            padding: 1rem 2rem;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(102, 126, 234, 0.2);
+            color: #fff;
+            border-color: #a7b8ff;
+        }
+
+        /* Intelligence Grid */
+        .intelligence-grid {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .intelligence-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(167, 184, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .intelligence-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .intelligence-card::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .intelligence-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .intelligence-card:hover::after {
+            opacity: 1;
+        }
+
+        .intelligence-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .intelligence-card p {
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.3rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .feature-list li::before {
+            content: '🌟';
+            position: absolute;
+            left: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(167, 184, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .solution-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+
+        .solution-icon::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .solution-card:hover .solution-icon::after {
+            opacity: 0.3;
+        }
+
+        /* Tech Specs */
+        .tech-specs {
+            padding: 6rem 0;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0f0f23 50%, #000 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-specs::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(167,184,255,0.1)"/></svg>') repeat;
+            background-size: 50px 50px;
+            animation: starField 30s linear infinite;
+        }
+
+        @keyframes starField {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(167, 184, 255, 0.2);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .spec-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .spec-item:hover::before {
+            opacity: 1;
+        }
+
+        .spec-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(167, 184, 255, 0.4);
+        }
+
+        .spec-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #a7b8ff;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .spec-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .spec-description {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 6rem 0;
+            background: radial-gradient(circle at 70% 30%, #1a1a2e 0%, #0f0f23 50%, #000 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '🌙';
+            position: absolute;
+            top: 20%;
+            right: 15%;
+            font-size: 8rem;
+            opacity: 0.1;
+            animation: lunarPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes lunarPulse {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(1.1); }
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #666;
+            padding: 3rem 0 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #a7b8ff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-light"></div>
+        <nav class="container">
+            <a href="#" class="logo">Lunur</a>
+            <ul class="nav-links">
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta-button">Request Demo</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Lunur</h1>
+                <div class="tagline">See Everything. Predict What Matters.</div>
+                <p class="hero-description">
+                    Transform video and data streams into actionable intelligence. Our AI-powered platform provides real-time threat assessment and predictive analytics across critical environments—guided by lunar precision.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#contact" class="cta-primary">Schedule Demo</a>
+                    <a href="#solutions" class="cta-secondary">Explore Solutions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="intelligence-grid">
+        <div class="container">
+            <h2 class="section-title">Strategic Intelligence Platform</h2>
+            <p class="section-subtitle">From chaos to clarity. Real-time insights that drive decisive action across critical environments.</p>
+            
+            <div class="grid">
+                <div class="intelligence-card">
+                    <h3>Real-Time Assessment</h3>
+                    <p>Our proprietary scoring algorithms analyze multiple data streams to provide instant situational awareness and threat levels.</p>
+                    <ul class="feature-list">
+                        <li>Live video analysis</li>
+                        <li>Crowd behavior detection</li>
+                        <li>Automated alerting</li>
+                        <li>Escalation tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="intelligence-card">
+                    <h3>Predictive Analytics</h3>
+                    <p>Machine learning models identify patterns and predict escalation before incidents occur, enabling proactive responses.</p>
+                    <ul class="feature-list">
+                        <li>Early warning systems</li>
+                        <li>Risk pattern recognition</li>
+                        <li>Behavioral analysis</li>
+                        <li>Trend forecasting</li>
+                    </ul>
+                </div>
+                
+                <div class="intelligence-card">
+                    <h3>Forensic Intelligence</h3>
+                    <p>Comprehensive post-event analysis with timestamped evidence and detailed reporting for legal and insurance purposes.</p>
+                    <ul class="feature-list">
+                        <li>Certified reports</li>
+                        <li>Timeline reconstruction</li>
+                        <li>Evidence documentation</li>
+                        <li>Claims support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions" class="solutions">
+        <div class="container">
+            <h2 class="section-title">Industry Solutions</h2>
+            <p class="section-subtitle">Tailored intelligence for every critical environment</p>
+            
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">🎓</div>
+                    <h3>Campus Safety</h3>
+                    <p>Protect students and property with objective assessment tools for campus events and protests. RPI-100 scoring provides data-driven response guidance.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🏥</div>
+                    <h3>Healthcare Security</h3>
+                    <p>Enhance patient safety with fall detection, elopement prevention, and workplace violence monitoring. HSEI scoring for operational efficiency.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🏗️</div>
+                    <h3>Construction Safety</h3>
+                    <p>Automate PPE compliance, hazard detection, and asset protection. CSRE scoring for proactive safety management and project oversight.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🎰</div>
+                    <h3>Casino Operations</h3>
+                    <p>Comprehensive surveillance with game integrity monitoring, threat detection, and operational analytics. CDI scoring for proactive security.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">🏪</div>
+                    <h3>Retail Protection</h3>
+                    <p>Real-time threat alerts and damage assessment for urban retail environments. Network-based intelligence sharing and claims documentation.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">📊</div>
+                    <h3>Insurance Intelligence</h3>
+                    <p>Risk modeling and claims validation with certified reports. Predictive analytics for underwriting and loss control programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technology" class="tech-specs">
+        <div class="container">
+            <h2 class="section-title">Technology Specifications</h2>
+            <p class="section-subtitle">Enterprise-grade AI platform built for mission-critical environments</p>
+            
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-number">99.7%</div>
+                    <div class="spec-label">Accuracy</div>
+                    <div class="spec-description">Advanced computer vision with YOLOv8 and OpenCV for precise object and behavior detection</div>
+                </div>
+                
+                <div class="spec-item">
+                    <div class="spec-number">&lt;100ms</div>
+                    <div class="spec-label">Response Time</div>
+                    <div class="spec-description">Real-time processing with sub-second alert generation for immediate action</div>
+                </div>
+                
+                <div class="spec-item">
+                    <div class="spec-number">24/7</div>
+                    <div class="spec-label">Monitoring</div>
+                    <div class="spec-description">Continuous surveillance with automated escalation and human-in-the-loop validation</div>
+                </div>
+                
+                <div class="spec-item">
+                    <div class="spec-number">Multi-Source</div>
+                    <div class="spec-label">Data Integration</div>
+                    <div class="spec-description">Camera feeds, social media, cell tower data, and IoT sensors in unified analytics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="final-cta">
+        <div class="container">
+            <h2>Ready to Transform Your Intelligence Capabilities?</h2>
+            <p>Join leading organizations using Lunur to see everything and predict what matters. Schedule a personalized demo today.</p>
+            <a href="mailto:demo@lunur.com" class="cta-primary">Schedule Your Demo</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <a href="#">Campus Safety</a><br>
+                    <a href="#">Healthcare Security</a><br>
+                    <a href="#">Construction Safety</a><br>
+                    <a href="#">Insurance Intelligence</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <a href="#">Platform Overview</a><br>
+                    <a href="#">API Documentation</a><br>
+                    <a href="#">Security & Compliance</a><br>
+                    <a href="#">Integration Guide</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a><br>
+                    <a href="#">Careers</a><br>
+                    <a href="#">Press</a><br>
+                    <a href="#">Partners</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="mailto:info@lunur.com">info@lunur.com</a><br>
+                    <a href="tel:+1-555-LUNUR-AI">+1-555-LUNUR-AI</a><br>
+                    <a href="#">Request Demo</a><br>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lunur. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.98)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            }
+        });
+
+        // Header mouse light effect
+        const header = document.querySelector('header');
+        const headerLight = document.querySelector('.header-light');
+
+        header.addEventListener('mouseenter', function() {
+            headerLight.style.opacity = '1';
+        });
+
+        header.addEventListener('mouseleave', function() {
+            headerLight.style.opacity = '0';
+        });
+
+        header.addEventListener('mousemove', function(e) {
+            const rect = header.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            headerLight.style.left = x + 'px';
+            headerLight.style.top = y + 'px';
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards for animation
+        document.querySelectorAll('.intelligence-card, .solution-card, .spec-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
